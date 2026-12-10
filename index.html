@@ -1,85 +1,13 @@
 <!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#176b5b">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>入力辞書</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#176b5b"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>入力辞書</title>
 <style>
-:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#202a28;background:#f4f7f6}
-*{box-sizing:border-box}body{margin:0}header{background:#176b5b;color:white;padding:16px 18px}
-header h1{font-size:1.25rem;margin:0}main{max-width:850px;margin:auto;padding:16px}
-nav{display:flex;gap:8px;margin-bottom:16px}.tab{border:1px solid #b9c9c4;background:#ffffff;color:#24453d;border-radius:9px;padding:10px 16px;font-weight:700;min-height:44px}
-.tab.active{background:#176b5b;color:#ffffff;border-color:#176b5b}
-.panel{background:white;border:1px solid #dce6e2;border-radius:12px;padding:16px;margin-bottom:14px}
-label{display:block;font-weight:650;margin:10px 0 6px}
-input[type=text],textarea{width:100%;padding:12px;border:1px solid #bdcbc6;border-radius:8px;font:inherit}
-button,.filelabel{border:0;border-radius:8px;padding:10px 14px;background:#176b5b;color:#ffffff;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
-button.secondary,.filelabel.secondary{background:#e8efec;color:#21453d}
-button.danger{background:#a73737}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e7eeeb}
-.result:last-child{border-bottom:0}.result-text{overflow-wrap:anywhere;min-width:0;flex:1}
-.muted{color:#63736e;font-size:.9rem}.count{font-variant-numeric:tabular-nums}
-.hidden{display:none!important}.entry{padding:12px 0;border-bottom:1px solid #e7eeeb;display:flex;gap:10px;align-items:center}
-.entry span{flex:1;overflow-wrap:anywhere}.entry button{padding:7px 10px}
-#notice{margin-top:10px;color:#176b5b}.empty{padding:22px 8px;text-align:center;color:#687873}
-input[type=file]{display:none}
-@media(max-width:600px){
- main{padding:12px}
- .panel{padding:13px}
- nav{gap:8px}
- .tab{flex:1;padding:11px 8px;font-size:1rem}
- .result{align-items:flex-start}
- .result button{min-width:76px;min-height:44px}
- .actions button,.actions .filelabel{min-height:44px}
-}
-</style>
-</head>
-<body>
-<header><h1>入力辞書（オフライン対応）</h1></header>
-<main>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#202a28;background:#f4f7f6}*{box-sizing:border-box}body{margin:0}header{background:#176b5b;color:white;padding:16px 18px}header h1{font-size:1.25rem;margin:0}main{max-width:850px;margin:auto;padding:16px}nav{display:flex;gap:8px;margin-bottom:16px}.tab{border:1px solid #b9c9c4;background:#fff;color:#24453d;border-radius:9px;padding:10px 16px;font-weight:700;min-height:44px}.tab.active{background:#176b5b;color:#fff;border-color:#176b5b}.panel{background:white;border:1px solid #dce6e2;border-radius:12px;padding:16px;margin-bottom:14px}label{display:block;font-weight:650;margin:10px 0 6px}input[type=text],textarea,select{width:100%;padding:12px;border:1px solid #bdcbc6;border-radius:8px;font:inherit;background:#fff;color:#202a28}button,.filelabel{border:0;border-radius:8px;padding:10px 14px;background:#176b5b;color:#fff;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}button.secondary,.filelabel.secondary{background:#e8efec;color:#21453d}button.danger{background:#a73737}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.result{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e7eeeb}.result:last-child{border-bottom:0}.result-text{overflow-wrap:anywhere;min-width:0;flex:1}.muted{color:#63736e;font-size:.9rem}.count{font-variant-numeric:tabular-nums}.hidden{display:none!important}.entry{padding:12px 0;border-bottom:1px solid #e7eeeb;display:flex;gap:10px;align-items:center}.entry span{flex:1;overflow-wrap:anywhere;min-width:0}.entry button{padding:7px 10px}#notice{margin-top:10px;color:#176b5b;min-height:1.3em}.empty{padding:22px 8px;text-align:center;color:#687873}input[type=file]{display:none}.listbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:end}.listbar label{margin:0}.listbar button{min-height:44px}@media(max-width:600px){main{padding:12px}.panel{padding:13px}nav{gap:8px}.tab{flex:1;padding:11px 8px;font-size:1rem}.result{align-items:flex-start}.result button{min-width:76px;min-height:44px}.actions button,.actions .filelabel{min-height:44px}.listbar{grid-template-columns:1fr 1fr}.listbar label{grid-column:1/-1}.entry{flex-wrap:wrap}.entry span{flex-basis:calc(100% - 35px)}}
+</style></head><body><header><h1>入力辞書（複数マスター・オフライン対応）</h1></header><main>
 <nav><button class="tab active" id="searchTab">検索</button><button class="tab" id="manageTab">マスター管理</button></nav>
-<section id="searchView">
-<div class="panel">
-<label for="query">文字を入力して検索</label>
-<input id="query" type="text" placeholder="例：micro、cystis、aeruginosa" autocomplete="off">
-<p class="muted">登録文字列の一部分が含まれていれば候補に表示します。大文字・小文字は区別しません。</p>
-<div class="muted count" id="count"></div>
-<div id="results"></div>
-</div>
-</section>
+<section id="searchView"><div class="panel"><label for="searchList">検索するリスト</label><select id="searchList"></select><label for="query">文字を入力して検索</label><input id="query" type="text" placeholder="例：micro、cystis、aeruginosa" autocomplete="off"><p class="muted">選択中のリスト内を部分一致で検索します。大文字・小文字は区別しません。</p><div class="muted count" id="count"></div><div id="results"></div></div></section>
 <section id="manageView" class="hidden">
-<div class="panel">
-<h2 style="margin-top:0;font-size:1.1rem">候補文字列を登録</h2>
-<label for="newText">登録文字列</label>
-<textarea id="newText" rows="2" placeholder="例：Microcystis aeruginosa"></textarea>
-<div class="actions"><button id="addBtn">登録</button></div>
-<p class="muted">検索語を別に登録する必要はありません。ここに登録した文字列そのものが検索対象・コピー対象になります。</p>
-</div>
-<div class="panel">
-<h2 style="margin-top:0;font-size:1.1rem">マスターの入出力</h2>
-<div class="actions">
-<label class="filelabel secondary" for="csvFile">CSVを取り込む</label><input id="csvFile" type="file" accept=".csv,text/csv">
-<button class="secondary" id="csvExport">CSVを書き出す</button>
-<button class="secondary" id="jsonExport">JSONを書き出す</button>
-<label class="filelabel secondary" for="jsonFile">JSONを取り込む</label><input id="jsonFile" type="file" accept=".json,application/json">
-</div>
-<p class="muted">CSVは「登録文字列」の1列形式です。Excelで作成したCSV UTF-8を取り込めます。取り込み時は既存データに追加し、同じ文字列は重複登録しません。</p>
-</div>
-<div class="panel">
-<h2 style="margin-top:0;font-size:1.1rem">登録済み文字列 <span class="muted" id="masterCount"></span></h2>
-<div class="actions" style="margin:8px 0 12px">
-<label style="display:flex;align-items:center;gap:7px;margin:0;font-weight:500"><input type="checkbox" id="selectAll"> 表示中をすべて選択</label>
-<button class="danger" id="deleteSelected">選択した項目を削除</button>
-<button class="danger" id="deleteAll">全件削除</button>
-</div>
-<div id="masterList"></div>
-</div>
-<div id="notice" role="status"></div>
-</section>
-</main>
-<script src="app.js"></script>
-</body>
-</html>
+<div class="panel"><h2 style="margin-top:0;font-size:1.1rem">管理するリスト</h2><div class="listbar"><label>リスト選択<select id="manageList"></select></label><button class="secondary" id="renameList">名前変更</button><button class="danger" id="deleteList">リスト削除</button></div><div class="actions"><button id="addList">＋ 新しいリストを作成</button></div><p class="muted">各リストの登録内容は独立して保存されます。</p></div>
+<div class="panel"><h2 style="margin-top:0;font-size:1.1rem">候補文字列を登録</h2><label for="newText">登録文字列（<span id="masterTitle">選択中のリスト</span>）</label><textarea id="newText" rows="2" placeholder="例：Microcystis aeruginosa"></textarea><div class="actions"><button id="addBtn">登録</button></div><p class="muted">ここに登録した文字列そのものが検索対象・コピー対象になります。</p></div>
+<div class="panel"><h2 style="margin-top:0;font-size:1.1rem">このリストの入出力</h2><label for="importMode">CSV読み込み方法</label><select id="importMode"><option value="append">既存データに追加（重複は除外）</option><option value="replace">このリストを全件入れ替え</option></select><div class="actions"><label class="filelabel secondary" for="csvFile">CSVを取り込む</label><input id="csvFile" type="file" accept=".csv,text/csv"><button class="secondary" id="csvExport">CSVを書き出す</button><button class="secondary" id="jsonExport">JSONを書き出す</button><label class="filelabel secondary" for="jsonFile">JSONを取り込む</label><input id="jsonFile" type="file" accept=".json,application/json"></div><p class="muted">CSVは「登録文字列」の1列形式です。読み込み先は上で選択したリストです。全件入れ替えは選択中のリストだけが対象です。</p></div>
+<div class="panel"><h2 style="margin-top:0;font-size:1.1rem">登録済み文字列 <span class="muted" id="masterCount"></span></h2><div class="actions" style="margin:8px 0 12px"><label style="display:flex;align-items:center;gap:7px;margin:0;font-weight:500"><input type="checkbox" id="selectAll"> 表示中をすべて選択</label><button class="danger" id="deleteSelected">選択した項目を削除</button><button class="danger" id="deleteAll">このリストを全件削除</button></div><div id="masterList"></div></div><div id="notice" role="status"></div>
+</section></main><script src="app.js"></script></body></html>
